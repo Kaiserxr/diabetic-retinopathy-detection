@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye screening</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 560px; margin: 48px auto; padding: 0 20px; color: #17302e; }
+form { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+button { padding: 8px 18px; border: 0; border-radius: 6px; background: #14665e; color: #fff; font: inherit; cursor: pointer; }
+.row { display: grid; grid-template-columns: 140px 1fr 56px; gap: 12px; align-items: center; margin: 8px 0; }
+meter { width: 100%; }
+.error { color: #a32020; }
+.note { color: #536765; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Eye screening</h1>
+<p>Upload a retinal image to estimate diabetic retinopathy severity.</p>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="image" accept="image/png,image/jpeg" aria-label="Retinal image" required>
+  <button>Analyze</button>
+</form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if results %}
+<h2>{{ results[0][0] }}</h2>
+{% for name, score in results %}
+<div class="row"><span>{{ name }}</span><meter value="{{ score }}"></meter><span>{{ "%.1f"|format(score * 100) }}%</span></div>
+{% endfor %}
+{% endif %}
+<p class="note">Student research demo. Not a medical diagnosis.</p>
+</body>
+</html>
