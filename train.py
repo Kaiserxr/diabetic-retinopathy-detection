@@ -27,7 +27,7 @@ def main():
 
     model = make_pipeline(
         StandardScaler(),
-        LogisticRegression(C=0.01, max_iter=2000, class_weight="balanced"))
+        LogisticRegression(alpha=100, max_iter=2000, class_weight="balanced"))
     model.fit(x_train, y_train)
 
     predicted = model.predict(x_test)
